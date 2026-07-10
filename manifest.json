@@ -1,0 +1,32 @@
+{
+  "manifest_version": "0.4",
+  "name": "paper-banana",
+  "version": "1.0.0",
+  "description": "A multiagent AI pipeline for generating process diagrams and CONOPS visuals for government and defense proposals. Based on the Paper Banana framework (arXiv 2601.23265), adapted for proposal-domain aesthetics and distributed as an MCP server.",
+  "author": {
+    "name": "Patrick Saxton"
+  },
+  "homepage": "https://github.com/adhocteam/paper-banana",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/paper_banana/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "${__dirname}/src/paper_banana/server.py"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "generate_proposal_image",
+      "description": "Generate a proposal diagram image."
+    },
+    {
+      "name": "add_example",
+      "description": "Add a reference image to the example library. The library starts empty; add examples over time to improve retrieval quality."
+    }
+  ],
+  "license": "MIT"
+}

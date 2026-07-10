@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-banana-proposals"
+version = "0.1.0"
+description = "Multiagent system for generating process and CONOPS images for government/defense proposals"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+
+dependencies = [
+    "google-genai>=1.0",
+    "mcp[cli]>=1.0",
+    "Pillow>=10.0",
+    "python-dotenv>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/adhocteam/paper-banana"
+Repository = "https://github.com/adhocteam/paper-banana"
+
+[project.scripts]
+paper-banana = "paper_banana.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+paper_banana = ["prompts/*.md"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
