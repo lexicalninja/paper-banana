@@ -98,7 +98,7 @@ async def generate_proposal_image(
     output_path: str = "output.png",
     save_artifacts: bool = True,
     export_schema: bool = True,
-    brand: str = "adhoc",
+    brand: str = "mlst",
     resume_from: str = "",
     user_feedback: str = "",
     aspect_ratio: str = "",
@@ -127,8 +127,8 @@ async def generate_proposal_image(
         export_schema: If True (and save_artifacts is also True), extract a structured
                        diagram schema (elements, connectors, layout) from each iteration's
                        image and merge it into the critique JSON as 'diagram_schema'. Default True.
-        brand: Named brand profile to apply — 'adhoc' (Ad Hoc green/ocean) or
-               'default' (government/defense palette). Default 'adhoc'.
+        brand: Named brand profile to apply — 'mlst' (purple/blue) or
+               'default' (government/defense palette). Default 'mlst'.
         resume_from: Path to a run-state directory (``{output_stem}_run/``) created by
                      a previous run. When set, the extractor/optimizer/classifier/
                      retriever/planner/stylist stages are skipped and the pipeline jumps

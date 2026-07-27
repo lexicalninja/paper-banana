@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_URL="git+ssh://git@github.com/adhocteam/paper-banana.git"
+REPO_URL="git+ssh://git@github.com/lexicalninja/paper-banana.git"
 PACKAGE_NAME="paper-banana-proposals"
 SERVER_NAME="paper-banana"
 
@@ -37,7 +37,7 @@ if ! github_ssh_access_ok; then
     if [[ "$use_https" =~ ^[Yy]$ ]]; then
         read -rsp "GitHub personal access token: " gh_token
         echo ""
-        REPO_URL="git+https://${gh_token}@github.com/adhocteam/paper-banana.git"
+        REPO_URL="git+https://${gh_token}@github.com/lexicalninja/paper-banana.git"
     else
         fail "GitHub access is required. Set up SSH keys and try again."
     fi

@@ -6,7 +6,7 @@
 
 $ErrorActionPreference = "Stop"
 
-$RepoUrl = "git+ssh://git@github.com/adhocteam/paper-banana.git"
+$RepoUrl = "git+ssh://git@github.com/lexicalninja/paper-banana.git"
 $PackageName = "paper-banana-proposals"
 $ServerName = "paper-banana"
 
@@ -29,7 +29,7 @@ if ($sshResult -notmatch "successfully authenticated") {
         $token = Read-Host "GitHub personal access token" -AsSecureString
         $plainToken = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
             [Runtime.InteropServices.Marshal]::SecureStringToBSTR($token))
-        $RepoUrl = "git+https://${plainToken}@github.com/adhocteam/paper-banana.git"
+        $RepoUrl = "git+https://${plainToken}@github.com/lexicalninja/paper-banana.git"
     } else {
         Fail "GitHub access is required. Set up SSH keys and try again."
     }

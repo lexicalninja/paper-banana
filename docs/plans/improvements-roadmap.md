@@ -24,7 +24,7 @@
 | 13 | Generate Diagram — Run state persistence | Low | Trivial | Done |
 
 **Sprint 1 completed 2026-03-06**: Items 1–5 implemented. Item 6 deferred — higher lift, distinct scope.
-**Sprint 2 completed 2026-03-06**: Item 7 implemented — named brand profiles (`default`, `adhoc`); `save_artifacts` defaulted to True.
+**Sprint 2 completed 2026-03-06**: Item 7 implemented — named brand profiles (`default`, `mlst`); `save_artifacts` defaulted to True.
 **Sprint 3 completed 2026-03-09**: Item 6 implemented — run resume with critique-first pre-pass, user_feedback injection, and run state persistence to `{stem}_run/`.
 **Sprint 4 completed 2026-03-10**: Item 8 implemented — `CHANGELOG.md` (keepachangelog format, backfilled sprints 1–3), `get_version` MCP tool, background startup git-behind check with warning log.
 **Sprint 5 completed 2026-03-10**: Item 9 implemented — caller-specified aspect ratio via aspect_ratio parameter; soft hint to Planner, hard override at pipeline level.
@@ -187,7 +187,7 @@ Named brand profiles in `config.py` (`BRAND_PROFILES` dict). Stylist prompt uses
 
 **Files changed**: `config.py`, `prompts/stylist.md`, `agents/stylist.py`, `pipeline.py`, `server.py`, `pyproject.toml`
 **Tests**: `tests/test_branding.py` — 10 tests covering brand injection and validation
-**Profiles**: `"default"` (navy/teal/orange gov-defense), `"adhoc"` (green/ocean, sourced from brand.adhoc.team)
+**Profiles**: `"default"` (navy/teal/orange gov-defense), `"mlst"` (purple/blue)
 **Adding new profiles**: Add a new entry to `BRAND_PROFILES` in `config.py` — no other changes required.
 
 ---

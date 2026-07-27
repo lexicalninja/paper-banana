@@ -6,7 +6,7 @@
   "author": {
     "name": "Patrick Saxton"
   },
-  "homepage": "https://github.com/adhocteam/paper-banana",
+  "homepage": "https://github.com/lexicalninja/paper-banana",
   "server": {
     "type": "uv",
     "entry_point": "src/paper_banana/server.py",

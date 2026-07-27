@@ -22,13 +22,13 @@ flowchart TD
     subgraph UPSTREAM["Upstream Pipeline"]
         direction TB
         EXT["**Extractor**
-        gemini-2.5-flash
+        gemini-3.6-flash
         — — —
         source_file + caption + section
         → source_context"]
 
         OPT["**Optimizer** ×2 concurrent
-        gemini-2.5-flash
+        gemini-3.6-flash
         — — —
         source_context + caption + image_type
         → optimized_context, optimized_caption"]
@@ -37,25 +37,25 @@ flowchart TD
         == 'auto'?`"}
 
         CLF["**Classifier**
-        gemini-2.5-flash
+        gemini-3.6-flash
         — — —
         source_context + caption
         → 'process' | 'conops'"]
 
         RET["**Retriever**
-        gemini-2.5-flash (parallel per example)
+        gemini-3.6-flash (parallel per example)
         — — —
         source_context + caption + image_type + library
         → top-3 examples"]
 
         PLN["**Planner**
-        gemini-2.5-pro (multimodal few-shot)
+        gemini-3.1-pro-preview (multimodal few-shot)
         — — —
         source_context + caption + image_type + examples
         → visual_description, aspect_ratio"]
 
         STY["**Stylist**
-        gemini-2.5-pro
+        gemini-3.1-pro-preview
         — — —
         visual_description + image_type + brand
         → styled_description"]
@@ -68,13 +68,13 @@ flowchart TD
     subgraph LOOP["Refinement Loop  ×N iterations (1–5)"]
         direction TB
         VIZ["**Visualizer**
-        gemini-3-pro-image-preview
+        gemini-3-pro-image
         — — —
         styled_description + aspect_ratio
         → PNG file"]
 
         CRT["**Critic**
-        gemini-3.1-pro-preview (multimodal)
+        gemini-3.6-flash (multimodal)
         — — —
         source_context + caption + styled_description + PNG
         → score (0–10), issues[], refined_description"]
@@ -151,7 +151,7 @@ flowchart TD
     PREPASS{last_image_path\nexists on disk?}
 
     PRE["**Critic pre-pass** (existing image)
-    gemini-3.1-pro-preview
+    gemini-3.6-flash
     — — —
     existing PNG + user_feedback injected
     → refined_description
@@ -212,15 +212,15 @@ flowchart LR
 
     subgraph AGENTS["Agents"]
         direction TB
-        EXT(["Extractor\ngemini-2.5-flash"])
-        OPT(["Optimizer ×2\ngemini-2.5-flash"])
-        CLF(["Classifier\ngemini-2.5-flash"])
-        RET(["Retriever\ngemini-2.5-flash"])
-        PLN(["Planner\ngemini-2.5-pro"])
-        STY(["Stylist\ngemini-2.5-pro"])
-        VIZ(["Visualizer\ngemini-3-pro-image-preview"])
-        CRT(["Critic\ngemini-3.1-pro-preview"])
-        SCH(["SchemaExtractor\ngemini-2.5-flash"])
+        EXT(["Extractor\ngemini-3.6-flash"])
+        OPT(["Optimizer ×2\ngemini-3.6-flash"])
+        CLF(["Classifier\ngemini-3.6-flash"])
+        RET(["Retriever\ngemini-3.6-flash"])
+        PLN(["Planner\ngemini-3.1-pro-preview"])
+        STY(["Stylist\ngemini-3.1-pro-preview"])
+        VIZ(["Visualizer\ngemini-3-pro-image"])
+        CRT(["Critic\ngemini-3.6-flash"])
+        SCH(["SchemaExtractor\ngemini-3.6-flash"])
     end
 
     subgraph OUTPUTS["Outputs"]

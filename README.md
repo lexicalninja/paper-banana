@@ -34,14 +34,16 @@ User Input (proposal text + caption/intent)
 
 ## Models
 
-| Agent      | Model                      | Role                                                    |
-| ---------- | -------------------------- | ------------------------------------------------------- |
-| Classifier | gemini-2.0-flash           | Fast classification, no deep reasoning needed           |
-| Retriever  | gemini-2.0-flash           | Relevance scoring across examples                       |
-| Planner    | gemini-2.5-pro             | Best reasoning for synthesizing visual descriptions     |
-| Stylist    | gemini-2.5-pro             | Creative + domain-aware aesthetic refinement            |
-| Visualizer | gemini-3-pro-image-preview | Image generation                                        |
-| Critic     | gemini-3-1-pro             | Different model family from Planner/Stylist (anti-bias) |
+| Agent      | Model                  | Role                                                    |
+| ---------- | ---------------------- | ------------------------------------------------------- |
+| Extractor  | gemini-3.6-flash       | Pulls the relevant section from a full document         |
+| Optimizer  | gemini-3.6-flash       | Enriches context + sharpens caption (2 concurrent calls)|
+| Classifier | gemini-3.6-flash       | Fast classification, no deep reasoning needed           |
+| Retriever  | gemini-3.6-flash       | Relevance scoring across examples                       |
+| Planner    | gemini-3.1-pro-preview | Best reasoning for synthesizing visual descriptions     |
+| Stylist    | gemini-3.1-pro-preview | Creative + domain-aware aesthetic refinement            |
+| Visualizer | gemini-3-pro-image     | Image generation                                        |
+| Critic     | gemini-3.6-flash       | Different model family from Planner/Stylist (anti-bias) |
 
 ## Prerequisites
 
@@ -53,7 +55,7 @@ User Input (proposal text + caption/intent)
 ### Automatic (recommended)
 
 ```bash
-git clone git@github.com:adhocteam/paper-banana.git
+git clone git@github.com:lexicalninja/paper-banana.git
 cd paper-banana
 ./install.sh
 ```
@@ -71,7 +73,7 @@ On Windows, use `install.ps1` instead.
 
 ```bash
 claude mcp add paper-banana -e GOOGLE_API_KEY=your-key -- \
-  uvx --from "git+ssh://git@github.com/adhocteam/paper-banana.git" paper-banana
+  uvx --from "git+ssh://git@github.com/lexicalninja/paper-banana.git" paper-banana
 ```
 
 ### Manual — VS Code
@@ -85,7 +87,7 @@ You can install at the **user level** (available in every workspace) or the **wo
   "servers": {
     "paper-banana": {
       "command": "uvx",
-      "args": ["--from", "git+ssh://git@github.com/adhocteam/paper-banana.git", "paper-banana"],
+      "args": ["--from", "git+ssh://git@github.com/lexicalninja/paper-banana.git", "paper-banana"],
       "env": { "GOOGLE_API_KEY": "your-key" }
     }
   }
@@ -121,7 +123,7 @@ Generate a proposal diagram image.
 | `output_path`    | string  | `"output.png"` | Where to save the generated PNG                                                   |
 | `save_artifacts` | boolean | `true`         | Save per-iteration PNGs + critique JSON to `{stem}_artifacts/`                    |
 | `export_schema`  | boolean | `true`         | Append structured diagram YAML/JSON to critique file                              |
-| `brand`          | string  | `"adhoc"`      | Visual identity profile: `"default"` (navy/gov) or `"adhoc"` (green/modern)       |
+| `brand`          | string  | `"mlst"`       | Visual identity profile: `"mlst"` (purple/blue) or `"default"` (navy/gov)         |
 | `aspect_ratio`   | string  | `""`           | Pin output dimensions: `"16:9"`, `"4:3"`, `"1:1"`, `"3:4"`, or `""` (Planner decides) |
 | `resume_from`    | string  | `""`           | Path to a `{stem}_run/` directory from a prior run to resume from                 |
 | `user_feedback`  | string  | `""`           | Freeform feedback about the prior output; overrides original intent in the critic |
@@ -164,7 +166,24 @@ The library starts empty (`examples/metadata.json` contains `[]`). On an empty l
 
 ## Design Aesthetic
 
-Default palette for generated diagrams:
+Two brand profiles ship with the server, selected via the `brand` parameter.
+
+### `mlst` (default) — MLST purple
+
+| Token         | Hex       | Usage                                     |
+| ------------- | --------- | ----------------------------------------- |
+| Brand purple  | `#73628A` | Primary boxes, borders, headers, flow arrows |
+| Muted purple  | `#9C8DAF` | Secondary elements, highlights            |
+| Pale purple   | `#EAE8EE` | Interior fill of content boxes            |
+| Blue          | `#3FA7D6` | Data flows, supporting links              |
+| Coral         | `#FE5F55` | Critical path, key decisions              |
+| Amber         | `#FAC05E` | Alternate emphasis                        |
+| Green         | `#59CD90` | Confirmation states, approved paths       |
+| Off-white     | `#FAFAFA` | Page background                           |
+| Light gray    | `#EDEDED` | Swimlanes, grouping zones                 |
+| Near-black    | `#313131` | Body text                                 |
+
+### `default` — government/defense
 
 | Token       | Hex       | Usage                                          |
 | ----------- | --------- | ---------------------------------------------- |

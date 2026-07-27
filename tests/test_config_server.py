@@ -143,7 +143,7 @@ class TestServer:
                 output_path="/tmp/out.png",
                 save_artifacts=False,
                 export_schema=False,
-                brand="adhoc",
+                brand="mlst",
                 resume_from="/tmp/run/",
                 user_feedback="Looks good",
             )
@@ -159,7 +159,7 @@ class TestServer:
             output_path="/tmp/out.png",
             save_artifacts=False,
             export_schema=False,
-            brand="adhoc",
+            brand="mlst",
             resume_from="/tmp/run/",
             user_feedback="Looks good",
             aspect_ratio="",

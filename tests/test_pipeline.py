@@ -278,7 +278,7 @@ class TestPipelineFreshRun:
             caption="Test",
             source_context="some context",
             image_type="process",
-            brand="adhoc",
+            brand="mlst",
             output_path=str(tmp_path / "output.png"),
             save_artifacts=False,
             export_schema=False,
@@ -286,7 +286,7 @@ class TestPipelineFreshRun:
         pipeline._stylist.stylize.assert_called_once_with(
             visual_description="visual description",
             image_type="process",
-            brand="adhoc",
+            brand="mlst",
         )
 
     # ------------------------------------------------------------------

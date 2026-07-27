@@ -44,7 +44,7 @@ class StylistAgent:
             config=types.GenerateContentConfig(
                 system_instruction=system_prompt,
                 temperature=0.5,
-                max_output_tokens=3000,
+                max_output_tokens=8192,
             ),
         )
         result = response.text.strip()

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment
+.env
+
+# Pipeline run output
+*_run/
+*_artifacts/
+output.png
+
+# OS
+.DS_Store
