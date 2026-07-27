@@ -14,18 +14,20 @@ Multiagent MCP server that generates process diagrams and CONOPS visuals for gov
 ```
 source_file/context + caption
     → Extractor (if source_file provided)
-    → Optimizer        gemini-2.5-flash   restructures context + sharpens caption (2 parallel calls)
-    → Classifier       gemini-2.5-flash   process | conops
-    → Retriever        gemini-2.5-flash   scores library examples, returns top-3
-    → Planner          gemini-2.5-pro     structured visual description + aspect ratio (multimodal few-shot)
-    → Stylist          gemini-2.5-pro     applies gov/defense aesthetic
+    → Optimizer        gemini-3.6-flash       restructures context + sharpens caption (2 parallel calls)
+    → Classifier       gemini-3.6-flash       process | conops
+    → Retriever        gemini-3.6-flash       scores library examples, returns top-3
+    → Planner          gemini-3.1-pro-preview structured visual description + aspect ratio (multimodal few-shot)
+    → Stylist          gemini-3.1-pro-preview applies gov/defense aesthetic
     → [Visualizer ↔ Critic] × N iterations
-         Visualizer    gemini-3-pro-image-preview   generates PNG at recommended aspect ratio
-         Critic        gemini-3.1-pro-preview        scores (0-10), refines description
+         Visualizer    gemini-3-pro-image     generates PNG at recommended aspect ratio
+         Critic        gemini-3.6-flash       scores (0-10), refines description
     → PNG saved to output_path
 ```
 
-**Critic intentionally uses a different model family** (3.1 vs 2.5) to reduce self-review bias.
+**Critic intentionally uses a different model family** (3.6 vs 3.1) to reduce self-review bias.
+**Gemini 3.x thinking tokens draw from `max_output_tokens`** — short structured-output agents
+(classifier, retriever) pin `thinking_level` and need token headroom or responses come back empty.
 **Early exit** if Critic score ≥ 8.
 **Planner returns aspect ratio** (`16:9`, `4:3`, `1:1`, `3:4`) threaded through to Visualizer.
 **Optimizer runs first** — both context enricher and caption sharpener execute concurrently.
@@ -88,7 +90,7 @@ See `docs/plans/improvements-roadmap.md` for full detail.
 
 **Completed (2026-03-09)**:
 6. ~~**Run Resume**~~ — `resume_from` + `user_feedback` params on pipeline and MCP tool. Critique-first pre-pass ensures feedback is baked into description before visualizer generates. State persisted to `{stem}_run/run_input.json`.
-7. ~~**Branding Configuration**~~ — named brand profiles (`default`, `adhoc`) in `config.py`; `brand` param on `generate_proposal_image`.
+7. ~~**Branding Configuration**~~ — named brand profiles (`default`, `mlst`) in `config.py`; `brand` param on `generate_proposal_image`.
 
 **Completed (2026-03-10)**:
 8. ~~**Versioning & Change Management**~~ — `CHANGELOG.md` (keepachangelog format, backfilled sprints 1–3); `get_version` MCP tool via `importlib.metadata`; background daemon thread on startup checks `git fetch origin` + `rev-list HEAD..origin/main` and warns if behind.

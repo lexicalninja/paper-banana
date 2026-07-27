@@ -84,7 +84,7 @@ class PlannerAgent:
             config=types.GenerateContentConfig(
                 system_instruction=self._system_prompt,
                 temperature=0.7,
-                max_output_tokens=2048,
+                max_output_tokens=8192,
             ),
         )
         raw = response.text.strip()

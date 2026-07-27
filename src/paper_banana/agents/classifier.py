@@ -36,7 +36,10 @@ class ClassifierAgent:
             config=types.GenerateContentConfig(
                 system_instruction=self._system_prompt,
                 temperature=0.0,
-                max_output_tokens=10,
+                # Thinking tokens draw from max_output_tokens, so a one-word answer
+                # still needs headroom or the response comes back empty.
+                thinking_config=types.ThinkingConfig(thinking_level="minimal"),
+                max_output_tokens=64,
             ),
         )
         result = response.text.strip().lower()

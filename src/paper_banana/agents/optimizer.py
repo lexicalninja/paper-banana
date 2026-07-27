@@ -58,7 +58,7 @@ class InputOptimizerAgent:
                 config=types.GenerateContentConfig(
                     system_instruction=self._caption_prompt,
                     temperature=0.4,
-                    max_output_tokens=1024,
+                    max_output_tokens=4096,
                 ),
             ),
         )

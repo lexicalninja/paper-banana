@@ -333,12 +333,12 @@ All tests follow established patterns from the existing suite:
 - **Description:** Create `tests/test_config.py` with two classes: `TestBrandProfiles` and `TestDerivedConstants`. No mocking needed — these are pure data-shape assertions.
 
   **`TestBrandProfiles`:**
-  - `test_both_brands_present()` — assert `"default"` and `"adhoc"` in `BRAND_PROFILES`
+  - `test_both_brands_present()` — assert `"default"` and `"mlst"` in `BRAND_PROFILES`
   - `test_required_keys_in_default_brand()` — assert all of `["name", "primary", "secondary", "box_fill", "data_connector", "emphasis", "background", "surface", "body_text", "typography", "flow_connector", "comms_connector", "color_section", "connector_section", "typography_section", "background_note"]` present in `BRAND_PROFILES["default"]`
-  - `test_required_keys_in_adhoc_brand()` — same key set for `"adhoc"`
+  - `test_required_keys_in_mlst_brand()` — same key set for `"mlst"`
   - `test_color_values_are_hex_strings()` — assert `primary`, `secondary`, `box_fill`, `data_connector`, `emphasis`, `background`, `surface` all start with `"#"` for both brands
   - `test_section_values_are_non_empty_strings()` — assert `color_section`, `connector_section`, `typography_section`, `background_note` are all non-empty strings
-  - `test_brand_names_are_human_readable()` — assert `BRAND_PROFILES["adhoc"]["name"]` and `BRAND_PROFILES["default"]["name"]` are non-empty strings
+  - `test_brand_names_are_human_readable()` — assert `BRAND_PROFILES["mlst"]["name"]` and `BRAND_PROFILES["default"]["name"]` are non-empty strings
 
   **`TestDerivedConstants`:**
   - `test_valid_brands_is_set()` — assert `isinstance(config.VALID_BRANDS, set)`

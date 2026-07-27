@@ -93,7 +93,10 @@ class RetrieverAgent:
                     config=types.GenerateContentConfig(
                         system_instruction=self._system_prompt,
                         temperature=0.3,
-                        max_output_tokens=200,
+                        # Thinking tokens draw from max_output_tokens; without a low
+                        # level the JSON body gets truncated mid-object.
+                        thinking_config=types.ThinkingConfig(thinking_level="low"),
+                        max_output_tokens=512,
                     ),
                 )
                 raw = response.text.strip()

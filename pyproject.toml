@@ -18,8 +18,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/adhocteam/paper-banana"
-Repository = "https://github.com/adhocteam/paper-banana"
+Homepage = "https://github.com/lexicalninja/paper-banana"
+Repository = "https://github.com/lexicalninja/paper-banana"
 
 [project.scripts]
 paper-banana = "paper_banana.server:main"

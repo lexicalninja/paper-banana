@@ -37,29 +37,29 @@ class TestStylistBrandInjection:
         instruction = await self._captured_system_instruction(agent, "default")
         assert "#1B3A6B" in instruction
 
-    async def test_adhoc_brand_contains_dark_green(self):
+    async def test_mlst_brand_contains_brand_purple(self):
         agent = self._make_agent()
-        instruction = await self._captured_system_instruction(agent, "adhoc")
-        assert "#118762" in instruction
+        instruction = await self._captured_system_instruction(agent, "mlst")
+        assert "#73628A" in instruction
 
-    async def test_adhoc_brand_contains_ocean(self):
+    async def test_mlst_brand_contains_blue(self):
         agent = self._make_agent()
-        instruction = await self._captured_system_instruction(agent, "adhoc")
-        assert "#0BB4D1" in instruction
+        instruction = await self._captured_system_instruction(agent, "mlst")
+        assert "#3FA7D6" in instruction
 
-    async def test_adhoc_brand_does_not_contain_navy(self):
+    async def test_mlst_brand_does_not_contain_navy(self):
         agent = self._make_agent()
-        instruction = await self._captured_system_instruction(agent, "adhoc")
+        instruction = await self._captured_system_instruction(agent, "mlst")
         assert "#1B3A6B" not in instruction
 
-    async def test_default_brand_does_not_contain_dark_green(self):
+    async def test_default_brand_does_not_contain_brand_purple(self):
         agent = self._make_agent()
         instruction = await self._captured_system_instruction(agent, "default")
-        assert "#118762" not in instruction
+        assert "#73628A" not in instruction
 
     async def test_brand_section_headers_present(self):
         agent = self._make_agent()
-        for brand in ("default", "adhoc"):
+        for brand in ("default", "mlst"):
             instruction = await self._captured_system_instruction(agent, brand)
             assert "### Colors" in instruction
             assert "### Connectors" in instruction
@@ -96,14 +96,14 @@ class TestPipelineBrandValidation:
             )
 
     async def test_error_message_lists_valid_brands(self, pipeline):
-        with pytest.raises(ValueError, match="adhoc") as exc_info:
+        with pytest.raises(ValueError, match="mlst") as exc_info:
             await pipeline.generate(
                 caption="test caption",
                 source_context="test context",
                 brand="nonexistent",
             )
         assert "default" in str(exc_info.value)
-        assert "adhoc" in str(exc_info.value)
+        assert "mlst" in str(exc_info.value)
 
     async def test_valid_brand_passes_validation(self, pipeline):
         """Valid brands should not raise at validation — patch agents to avoid real calls."""
@@ -123,12 +123,12 @@ class TestPipelineBrandValidation:
         result = await pipeline.generate(
             caption="test caption",
             source_context="test context",
-            brand="adhoc",
+            brand="mlst",
         )
         assert result == "/tmp/out.png"
 
     async def test_default_brand_omitted_passes(self, pipeline):
-        """Omitting brand uses 'default' and does not raise."""
+        """Omitting brand uses the pipeline default and does not raise."""
         pipeline._optimizer.optimize = AsyncMock(
             return_value={"optimized_context": "ctx", "optimized_caption": "cap"}
         )
@@ -144,10 +144,10 @@ class TestPipelineBrandValidation:
         result = await pipeline.generate(
             caption="test caption",
             source_context="test context",
-            # brand not passed — defaults to "adhoc"
+            # brand not passed — defaults to "mlst"
         )
         assert result == "/tmp/out.png"
         # Confirm stylist was called with default brand
         pipeline._stylist.stylize.assert_called_once()
         _, kwargs = pipeline._stylist.stylize.call_args
-        assert kwargs.get("brand", "adhoc") == "adhoc"
+        assert kwargs.get("brand", "mlst") == "mlst"

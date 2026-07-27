@@ -51,7 +51,7 @@ class ProposalImagePipeline:
         output_path: str = "output.png",
         save_artifacts: bool = False,
         export_schema: bool = True,
-        brand: str = "adhoc",
+        brand: str = "mlst",
         resume_from: str = "",
         user_feedback: str = "",
         aspect_ratio: str = "",
